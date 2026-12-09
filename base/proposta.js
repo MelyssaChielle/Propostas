@@ -22,6 +22,8 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
   const SETA_D = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>';
 
   function foto(src, rotulo, detalhe) {
+    // na capa, a assinatura vem por cima da foto (fica sempre visível), então usa a versão sem marca
+    if (src && rotulo === "capa") src = src.replace(/\/img\/cases\/(?!sem-marca\/)/, "/img/cases/sem-marca/");
     if (src) return `<div class="foto com-imagem"><img src="${src}" alt="${rotulo}"${rotulo === "capa" ? ` fetchpriority="high" onerror="this.onerror=null;this.src='${BASE}img/capa.jpg'"` : ' loading="lazy"'}></div>`;
     return `<div class="foto" role="img" aria-label="Espaço para foto: ${rotulo}">
       <div class="rotulo">${ICONE_FOTO}<b>Foto: ${rotulo}</b>${detalhe ? `<span>${detalhe}</span>` : ""}</div></div>`;
@@ -740,6 +742,12 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
     if (document.visibilityState === "visible") ultimoGesto = Date.now();
   });
   addEventListener("pagehide", () => envia("saida"));
+
+  // proteção das imagens: sem menu de "salvar imagem" e sem arrastar
+  document.addEventListener("contextmenu", e => {
+    if (e.target.closest("img, video, .foto, .lb, .vm, .case-foto, .quadro, .depo-v, .video-box")) e.preventDefault();
+  });
+  document.addEventListener("dragstart", e => { if (e.target.closest("img, video")) e.preventDefault(); });
 
   envia("inicio");
 })();

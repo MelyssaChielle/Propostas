@@ -554,3 +554,13 @@
     .abas { gap: 4px 22px; }
     .lb-minis button { width: 64px; height: 48px; }
   }
+
+  /* assinatura na foto da capa: sempre no canto, do mesmo tamanho em qualquer tela */
+  .capa .foto.com-imagem::after {
+    content: "@melyssachiellearquitetura";
+    position: absolute; right: clamp(14px, 2.2vw, 30px); bottom: clamp(14px, 2.2vw, 30px); z-index: 2;
+    font-family: var(--corpo); font-weight: 400; font-size: clamp(14px, 1.3vw, 19px); letter-spacing: .02em;
+    color: rgba(255,255,255,.9); text-shadow: 0 1px 8px rgba(0,0,0,.5); pointer-events: none;
+  }
+  /* imagens protegidas: sem "salvar imagem" no toque longo e sem arrastar */
+  img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }

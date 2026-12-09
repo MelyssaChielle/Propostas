@@ -79,7 +79,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
       fotos: [["legal-1", "Pranchas para aprovação na prefeitura"]] },
     { nome: "Projeto de interiores", texto: "Marcenaria, materiais e cada ambiente pensado em detalhe.",
       fotos: [["interiores-4", "Living · imagem realista"], ["interiores-5", "Suíte master · imagem realista"],
-              ["interiores-1", "Detalhamento de interiores"], ["interiores-2", "Cozinha · planta e vistas"], ["interiores-3", "Marcenaria detalhada"]] }
+              ["interiores-1", "Suíte e banho · vistas e imagens 3D"], ["interiores-6", "Painel da cabeceira · detalhamento de marcenaria"], ["interiores-2", "Cozinha · planta e vistas"], ["interiores-3", "Marcenaria detalhada"]] }
   ];
 
   const ETAPAS = [

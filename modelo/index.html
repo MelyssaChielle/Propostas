@@ -35,7 +35,7 @@ const PROPOSTA = {
 
   // Data de envio e validade (em dias). Ex.: "8 de dezembro de 2026" e "15"
   enviadaEm: "X de X de 2026",
-  validadeDias: "X",
+  validadeDias: "15",
 
   // WhatsApp que recebe as respostas: 55 + DDD + número, só números
   whatsapp: "5551989198919",
@@ -62,30 +62,30 @@ const PROPOSTA = {
   //   "visitas2"   2 visitas na obra    | "visitas4" 4 visitas na obra
   //   "interiores" Projeto preliminar de interiores
   pacotes: [
-    { id: "conceitual", nome: "Conceitual", para: "Para visualizar o seu lar", preco: "R$ X",
+    { id: "conceitual", nome: "Conceitual", para: "Para visualizar o seu lar", preco: "R$ 9.800",
       inclui: ["planta", "3d", "imagens2", "video", "arquivos", "whatsapp"] },
-    { id: "executivo", nome: "Executivo", para: "Para planejar e orçar a obra", preco: "R$ X",
+    { id: "executivo", nome: "Executivo", para: "Para planejar e orçar a obra", preco: "R$ 18.900",
       inclui: ["planta", "3d", "imagens4", "video", "arquivos", "whatsapp", "tecnico"] },
-    { id: "legal", nome: "Legal", para: "Para aprovar e construir", preco: "R$ X",
+    { id: "legal", nome: "Legal", para: "Para aprovar e construir", preco: "R$ 24.500",
       inclui: ["planta", "3d", "imagens4", "video", "arquivos", "whatsapp", "tecnico", "legal", "visitas2"] },
-    { id: "completo", nome: "Completo", para: "Arquitetura e interiores", preco: "R$ X",
+    { id: "completo", nome: "Completo", para: "Arquitetura e interiores", preco: "R$ 32.000",
       inclui: ["planta", "3d", "imagensAmb", "video", "arquivos", "whatsapp", "tecnico", "legal", "visitas4", "interiores"] }
   ],
 
   // Prazos de cada etapa
   prazos: [
-    { nome: "Consultoria", prazo: "até X dias úteis" },
-    { nome: "Projeto preliminar externo + interno", prazo: "até X + X dias úteis" },
-    { nome: "Projeto executivo", prazo: "até X dias úteis" },
-    { nome: "Projeto legal (aprovação na prefeitura)", prazo: "até X dias úteis" }
+    { nome: "Consultoria", prazo: "até 10 dias úteis" },
+    { nome: "Projeto preliminar externo + interno", prazo: "até 20 dias úteis" },
+    { nome: "Projeto executivo", prazo: "até 30 dias úteis" },
+    { nome: "Projeto legal (aprovação na prefeitura)", prazo: "até 20 dias úteis" }
   ],
 
   // Acompanhamento de obra. mostrar: true (aparece) ou false (a seção some)
   acompanhamento: {
     mostrar: true,
     planos: [
-      { nome: "Essencial", visitas: "2 visitas por mês na obra, de até 1h cada", preco: "R$ X/mês" },
-      { nome: "Intensivo", visitas: "4 visitas por mês na obra, de até 1h cada", preco: "R$ X/mês" }
+      { nome: "Essencial", visitas: "2 visitas por mês na obra, de até 1h cada", preco: "R$ 1.400/mês" },
+      { nome: "Intensivo", visitas: "4 visitas por mês na obra, de até 1h cada", preco: "R$ 2.100/mês" }
     ]
   }
 

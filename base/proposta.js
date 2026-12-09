@@ -69,7 +69,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
       fotos: [["planta-1", "Planta humanizada · Casa Refúgio, 1º pavimento"], ["planta-2", "Planta humanizada · Casa Alpes"],
               ["planta-3", "Planta humanizada · Casa Sossego, térreo"], ["planta-4", "Planta humanizada · Casa Esperança, térreo"]] },
     { nome: "Desenvolvimento 3D", texto: "O volume da casa no terreno, para entender cada espaço.", desenho: true,
-      fotos: [["3d-1", "Volumetria da casa no terreno"], ["3d-2", "Perspectivas em corte"]] },
+      fotos: [["3d-1", "Perspectivas · lateral esquerda"], ["3d-2", "Perspectivas · lateral direita"]] },
     { nome: "Imagens realistas", texto: "Como a casa vai ficar de verdade, por dentro e por fora.",
       fotos: [["imagens-1", "Fachada"], ["imagens-2", "Fachada, outro ângulo"], ["imagens-4", "Cozinha e jantar"],
               ["imagens-6", "Living"], ["imagens-3", "Suíte"], ["imagens-5", "Suíte com closet"]] },

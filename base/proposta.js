@@ -9,6 +9,9 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
 
 (function () {
   const P = PROPOSTA;
+  // singular: true na proposta troca "vocês" por "você" em toda a página
+  const UM = P.singular === true;
+  const v = (pl, si) => UM ? si : pl;
   const zap = (msg) => `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(msg)}`;
 
   const ICONE_FOTO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><circle cx="12" cy="12" r="3.4"/><path d="M8 5l1.4-2h5.2L16 5"/></svg>';
@@ -57,11 +60,11 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
 
   const MOMENTOS = [
     { id: "realizar", nome: "Realizar", quando: "Obra em menos de 4 meses",
-      texto: "Vocês querem começar a construir logo e precisam de todos os projetos: arquitetônico, legal e complementares." },
+      texto: v("Vocês querem começar a construir logo e precisam de todos os projetos: arquitetônico, legal e complementares.", "Você quer começar a construir logo e precisa de todos os projetos: arquitetônico, legal e complementares.") },
     { id: "planejar", nome: "Planejar", quando: "Obra em cerca de 6 meses",
       texto: "É a fase que evita gastos desnecessários. O projeto completo dá previsibilidade de custos e toda a base para orçar." },
     { id: "visualizar", nome: "Visualizar", quando: "Obra em até 12 meses",
-      texto: "Vocês já têm o terreno e o sonho. Aqui a casa ganha forma para vocês enxergarem o lar antes de começar." }
+      texto: v("Vocês já têm o terreno e o sonho. Aqui a casa ganha forma para vocês enxergarem o lar antes de começar.", "Você já tem o terreno e o sonho. Aqui a casa ganha forma para você enxergar o lar antes de começar.") }
   ];
 
   // Exemplos reais de cada entrega (fixos no modelo, iguais em todas as propostas)
@@ -85,10 +88,10 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
   ];
 
   const ETAPAS = [
-    { fase: "Início", nome: "Apresentação", texto: "Vocês conhecem o escritório, os serviços e esta proposta." },
+    { fase: "Início", nome: "Apresentação", texto: v("Vocês conhecem o escritório, os serviços e esta proposta.", "Você conhece o escritório, os serviços e esta proposta.") },
     { fase: "Início", nome: "Contrato", texto: "Assinatura virtual, investimento acertado e projeto iniciado." },
-    { fase: "Ideias", nome: "Briefing", texto: "Vocês enviam inspirações e os dados do lote: matrícula, localização, fotos e vídeos do entorno." },
-    { fase: "Ideias", nome: "Alinhamento", texto: "Uma reunião para unir as ideias e dar ao projeto a essência de vocês." },
+    { fase: "Ideias", nome: "Briefing", texto: v("Vocês enviam inspirações e os dados do lote: matrícula, localização, fotos e vídeos do entorno.", "Você envia inspirações e os dados do lote: matrícula, localização, fotos e vídeos do entorno.") },
+    { fase: "Ideias", nome: "Alinhamento", texto: v("Uma reunião para unir as ideias e dar ao projeto a essência de vocês.", "Uma reunião para unir as ideias e dar ao projeto a sua essência.") },
     { fase: "Criação", nome: "Projeto preliminar", texto: "Planta e volumetria da casa, com direito a duas revisões." },
     { fase: "Criação", nome: "Imagens realistas", texto: "Com o preliminar aprovado, a casa ganha imagens realistas." },
     { fase: "Para construir", nome: "Detalhamento", texto: "Executivo, legal e compatibilização com os projetos de engenharia, se contratados." },
@@ -130,7 +133,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
       <div>
         <p class="nota">${P.saudacao || "Sejam bem-vindos,"}</p>
         <h1>${P.cliente}</h1>
-        <p class="resumo">Esta é a proposta para o projeto da casa de vocês, de até ${P.area}.</p>
+        <p class="resumo">${v("Esta é a proposta para o projeto da casa de vocês", "Esta é a proposta para o projeto da sua casa")}, de até ${P.area}.</p>
       </div>
       <p class="meta">Enviada em ${P.enviadaEm}<br>Válida por ${P.validadeDias} dias</p>
     </div>
@@ -143,7 +146,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
         <p class="nota">Muito prazer,</p>
         <h2>eu sou a Melyssa Chielle</h2>
         <p>Arquiteta especialista em projetos residenciais únicos, para famílias que sonham com um lar especial.</p>
-        <p>Meu trabalho é fazer com que vocês enxerguem o futuro antes mesmo de ele existir, com projetos que unem técnica, sensibilidade e funcionalidade.</p>
+        <p>Meu trabalho é fazer com que ${v("vocês enxerguem", "você enxergue")} o futuro antes mesmo de ele existir, com projetos que unem técnica, sensibilidade e funcionalidade.</p>
         <div class="numeros">
           <div><b data-conta="350" data-antes="+">+350</b>projetos</div>
           <div><b data-conta="8" data-depois=" anos">8 anos</b>de escritório</div>
@@ -155,8 +158,8 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
 
   <section class="faixa" data-secao="O que você recebe">
     <div class="miolo">
-      <h2>O que vocês recebem</h2>
-      <p class="sub">Exemplos reais de cada entrega. Toquem nas imagens para ver em detalhe. O que entra no projeto de vocês depende do pacote escolhido.</p>
+      <h2>${v("O que vocês recebem", "O que você recebe")}</h2>
+      <p class="sub">Exemplos reais de cada entrega. ${v("Toquem", "Toque")} nas imagens para ver em detalhe. ${v("O que entra no projeto de vocês", "O que entra no seu projeto")} depende do pacote escolhido.</p>
       <div class="entregas">
         ${ENTREGAS.map((e, i) => `
           <article class="entrega">
@@ -195,7 +198,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
               <span class="n">${String(i + 1).padStart(2, "0")}</span>
               <div class="corpo">
                 <p class="fase">${e.fase}</p>
-                <h3>${e.nome}${i === 0 ? `<span class="nota">vocês estão aqui</span>` : ""}</h3>
+                <h3>${e.nome}${i === 0 ? `<span class="nota">${v("vocês estão aqui", "você está aqui")}</span>` : ""}</h3>
                 <p>${e.texto}</p>
               </div>
             </li>`).join("")}
@@ -221,7 +224,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
         <div><b>Anuário ARQ</b>Projetos publicados</div>
       </div>
 
-      <div class="rotulo-bloco"><h3>Na voz dos clientes</h3><span>Toquem para assistir com som</span></div>
+      <div class="rotulo-bloco"><h3>Na voz dos clientes</h3><span>${v("Toquem", "Toque")} para assistir com som</span></div>
       <div class="depo-videos">
         ${DEPO_VIDEOS.map((d, i) => `
           <button class="depo-v" data-video="${i}" aria-label="Assistir: ${d.frase}">
@@ -243,7 +246,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
           </figure>`).join("")}
       </div>
 
-      <div class="rotulo-bloco"><h3>Projetos assinados</h3><span>Toquem na foto para ampliar</span></div>
+      <div class="rotulo-bloco"><h3>Projetos assinados</h3><span>${v("Toquem", "Toque")} na foto para ampliar</span></div>
       <div class="abas" role="tablist">
         ${CASES.map((c, i) => `<button class="aba" role="tab" data-case="${i}" aria-selected="${i === 0}">${c.nome}</button>`).join("")}
       </div>
@@ -255,12 +258,12 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
 
   <section class="faixa" data-secao="Momento">
     <div class="miolo">
-      <h2>Em que momento vocês estão</h2>
-      <p class="sub">A proposta foi montada a partir do momento de vocês hoje.</p>
+      <h2>${v("Em que momento vocês estão", "Em que momento você está")}</h2>
+      <p class="sub">A proposta foi montada a partir do ${v("momento de vocês", "seu momento")} hoje.</p>
       <div class="momentos">
         ${MOMENTOS.map(m => `
           <article class="momento${m.id === P.momento ? " ativo" : ""}">
-            ${m.id === P.momento ? `<span class="aqui">Vocês estão aqui ${SETA}</span>` : ""}
+            ${m.id === P.momento ? `<span class="aqui">${v("Vocês estão aqui", "Você está aqui")} ${SETA}</span>` : ""}
             <p class="quando">${m.quando}</p>
             <h3>${m.nome}</h3>
             <p>${m.texto}</p>
@@ -274,20 +277,20 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
       <div class="pacotes-topo">
         <div>
           <h2>Investimento</h2>
-          <p class="sub">Valores para uma casa de até ${P.area}. Escolham o pacote que combina com o momento de vocês.</p>
+          <p class="sub">Valores para uma casa de até ${P.area}. ${v("Escolham o pacote que combina com o momento de vocês.", "Escolha o pacote que combina com o seu momento.")}</p>
         </div>
         <p class="validade">Proposta válida por ${P.validadeDias} dias</p>
       </div>
       <div class="pacotes">
         ${P.pacotes.map(p => `
           <article class="pacote${p.id === P.recomendado ? " recomendado" : ""}">
-            ${p.id === P.recomendado ? `<span class="selo">Recomendado para vocês</span>` : ""}
+            ${p.id === P.recomendado ? `<span class="selo">${v("Recomendado para vocês", "Recomendado para você")}</span>` : ""}
             <header><h3>${p.nome}</h3><p>${p.para}</p></header>
             <ul>${listaPacote(p)}</ul>
             <div class="preco">
               <b>${p.preco}</b>
               <span>${p.pagamento || "à vista com 5% de desconto ou parcelado no cartão"}</span>
-              <a class="botao claro" href="${zap(`Olá, Melyssa! Somos ${P.cliente} e escolhemos o pacote ${p.nome}.`)}" target="_blank" rel="noopener">Escolher o pacote ${p.nome}</a>
+              <a class="botao claro" href="${zap(UM ? `Olá, Melyssa! Sou ${P.cliente} e escolhi o pacote ${p.nome}.` : `Olá, Melyssa! Somos ${P.cliente} e escolhemos o pacote ${p.nome}.`)}" target="_blank" rel="noopener">Escolher o pacote ${p.nome}</a>
             </div>
           </article>`).join("")}
       </div>
@@ -333,11 +336,11 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
 
   <section class="faixa final" data-secao="Fechamento">
     <div class="miolo">
-      <h2>Qual pacote fica melhor para vocês?</h2>
-      <p class="sub">Me contem pelo WhatsApp. Se tiverem qualquer dúvida, respondo pessoalmente.</p>
+      <h2>${v("Qual pacote fica melhor para vocês?", "Qual pacote fica melhor para você?")}</h2>
+      <p class="sub">${v("Me contem pelo WhatsApp. Se tiverem qualquer dúvida", "Me conte pelo WhatsApp. Se tiver qualquer dúvida")}, respondo pessoalmente.</p>
       <div class="acoes">
         <a class="botao" href="#pacotes">Rever os pacotes</a>
-        <a class="botao claro" href="${zap(`Olá, Melyssa! Somos ${P.cliente} e temos uma dúvida sobre a proposta.`)}" target="_blank" rel="noopener">Tirar uma dúvida no WhatsApp</a>
+        <a class="botao claro" href="${zap(UM ? `Olá, Melyssa! Sou ${P.cliente} e tenho uma dúvida sobre a proposta.` : `Olá, Melyssa! Somos ${P.cliente} e temos uma dúvida sobre a proposta.`)}" target="_blank" rel="noopener">Tirar uma dúvida no WhatsApp</a>
       </div>
       <div class="rodape">
         <img class="logo" src="${BASE}img/logo.svg" alt="Melyssa Chielle Arquitetura e Interiores">
@@ -354,7 +357,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
     <div class="lb-palco"><img alt=""></div>
     <button class="lb-seta ant" aria-label="Imagem anterior">${SETA_E}</button>
     <button class="lb-seta prox" aria-label="Próxima imagem">${SETA_D}</button>
-    <div class="lb-rodape"><p class="lb-legenda"></p><div class="lb-minis"></div><p class="lb-dica">Toquem na imagem para aproximar os detalhes</p></div>
+    <div class="lb-rodape"><p class="lb-legenda"></p><div class="lb-minis"></div><p class="lb-dica">${v("Toquem", "Toque")} na imagem para aproximar os detalhes</p></div>
   </div>
 
   <div class="vm" role="dialog" aria-modal="true" aria-label="Vídeo">

@@ -128,7 +128,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
     <div class="capa-texto">
       <img class="logo" src="${BASE}img/logo.svg" alt="Melyssa Chielle Arquitetura e Interiores">
       <div>
-        <p class="nota">Sejam bem-vindos,</p>
+        <p class="nota">${P.saudacao || "Sejam bem-vindos,"}</p>
         <h1>${P.cliente}</h1>
         <p class="resumo">Esta é a proposta para o projeto da casa de vocês, de até ${P.area}.</p>
       </div>

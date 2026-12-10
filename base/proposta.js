@@ -286,7 +286,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
             <ul>${listaPacote(p)}</ul>
             <div class="preco">
               <b>${p.preco}</b>
-              <span>à vista com 5% de desconto ou parcelado no cartão</span>
+              <span>${p.pagamento || "à vista com 5% de desconto ou parcelado no cartão"}</span>
               <a class="botao claro" href="${zap(`Olá, Melyssa! Somos ${P.cliente} e escolhemos o pacote ${p.nome}.`)}" target="_blank" rel="noopener">Escolher o pacote ${p.nome}</a>
             </div>
           </article>`).join("")}

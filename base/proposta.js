@@ -129,7 +129,7 @@ const BASE = (document.currentScript && new URL(".", document.currentScript.src)
   <section class="capa" data-secao="Capa">
     ${foto(P.capa || BASE + "img/capa.jpg", "capa", "Fachada ou ambiente de destaque")}
     <div class="capa-texto">
-      <img class="logo" src="${BASE}img/logo.svg" alt="Melyssa Chielle Arquitetura e Interiores">
+      <img class="logo" src="${BASE}img/logo-escuro.svg" alt="Melyssa Chielle Arquitetura e Interiores">
       <div>
         <p class="nota">${P.saudacao || "Sejam bem-vindos,"}</p>
         <h1>${P.cliente}</h1>

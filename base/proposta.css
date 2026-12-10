@@ -103,7 +103,7 @@
     padding: clamp(36px, 6vw, 72px) var(--lado) clamp(40px, 6vw, 72px);
     display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
   }
-  .capa .logo { width: 150px; filter: brightness(.62) saturate(1.2); }
+  .capa .logo { width: clamp(220px, 17vw, 270px); height: auto; }
   .capa .nota { font-size: clamp(26px, 3vw, 34px); }
   .capa h1 {
     font-family: var(--display);
@@ -447,7 +447,7 @@
   .final .botao.claro { background: transparent; color: var(--papel); border-color: rgba(246,243,239,.4); }
   .final .botao.claro:hover { background: rgba(246,243,239,.1); }
   .rodape { margin-top: 72px; padding-top: 36px; border-top: 1px solid rgba(188,168,153,.25); display: grid; gap: 14px; justify-items: center; font-size: 14px; color: var(--taupe); }
-  .rodape .logo { width: 120px; }
+  .rodape .logo { width: 180px; height: auto; }
   .rodape .nota { color: var(--linho); font-size: 22px; }
   .rodape a { text-decoration: none; }
   .rodape a:hover { color: var(--papel); }
@@ -517,7 +517,7 @@
     }
     .capa .logo {
       position: absolute; z-index: 2; top: max(22px, 3.2svh); left: 0; right: 0; margin: 0 auto;
-      width: 132px; filter: brightness(0) invert(1);
+      width: 180px; height: auto; filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.35));
     }
     .capa-texto {
       justify-content: center; gap: 22px;
